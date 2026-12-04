@@ -23,7 +23,7 @@ jobs:
           - name: Linux x86_64
             target: linux-x86_64
             artifact: remy-linux-x86_64
-            os: ubuntu-latest
+            os: ubuntu-24.04
           - name: Raspberry Pi (aarch64)
             target: rpi-aarch64
             artifact: remy-rpi-aarch64
@@ -37,15 +37,14 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y cmake ninja-build clang lld pkg-config libboost-all-dev \
-          libwayland-dev wayland-protocols libxkbcommon-dev libdbus-1-dev libdecor-0-dev \
+          libwayland-dev wayland-protocols libxkbcommon-dev libdbus-1-dev \
           libegl-dev libgl-dev libglu1-mesa-dev \
-          libpango1.0-dev libcairo2-dev libx11-dev libxext-dev libxft-dev libxinerama-dev \
-          libxcursor-dev libxrender-dev libxfixes-dev libfontconfig1-dev
+          libpango1.0-dev libcairo2-dev
 
     - name: Configure CMake
       run: |
         # Common flags for a C++20, static release build
-        CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=20 -DCMAKE_CXX_EXTENSIONS=OFF -DBUILD_CLIENT_GUI=ON"
+        CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=20 -DCMAKE_CXX_EXTENSIONS=OFF -DBUILD_CLIENT_GUI=ON -DFLTK_BACKEND_X11=OFF -DFLTK_BACKEND_WAYLAND=ON"
         set -x
         LINKER_FLAGS="-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld -static-libgcc -static-libstdc++"
         
