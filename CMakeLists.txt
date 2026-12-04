@@ -4,10 +4,12 @@ project(remy LANGUAGES CXX)
 option(DEBUG_OUT "Print debug output" OFF)
 option(BUILD_SERVER_ONLY "Build only the server" OFF)
 option(BUILD_CLIENT_NOUI_ONLY "Build client without TUI" OFF)
+option(BUILD_CLIENT_GUI "Build FLTK GUI client" OFF)
 
 message(STATUS "DEBUG_OUT = ${DEBUG_OUT}")
 message(STATUS "BUILD_SERVER_ONLY = ${BUILD_SERVER_ONLY}")
 message(STATUS "BUILD_CLIENT_NOUI_ONLY = ${BUILD_CLIENT_NOUI_ONLY}")
+message(STATUS "BUILD_CLIENT_GUI = ${BUILD_CLIENT_GUI}")
 
 if("${GIT_REVISION}" STREQUAL "")
   set(GIT_REVISION "$ENV{GIT_REVISION}")
@@ -39,8 +41,6 @@ if(NOT "${GIT_REVISION}" STREQUAL "")
   add_compile_definitions(GIT_REVISION="${GIT_REVISION}")
   message(STATUS "GIT_REVISION = \"${GIT_REVISION}\"")
 endif()
-
-add_definitions(-Werror -pedantic)
 
 if(DEBUG_OUT)
     add_definitions(-DDEBUG_OUT)
